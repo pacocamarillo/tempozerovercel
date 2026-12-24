@@ -5,6 +5,7 @@
  */
 import { eq } from "drizzle-orm";
 import { getDb } from "../src/db/client";
+import { getDatabaseUrl } from "../src/db/url";
 import { memberships, organizations, users } from "../src/db/schema/access";
 import { hashPassword } from "../src/modules/access/login";
 import { normalizeEmail } from "../src/modules/access/tokens";
@@ -30,8 +31,8 @@ const ACCOUNTS = [
 ];
 
 async function main() {
-  if (!process.env.DATABASE_URL) {
-    console.error("DATABASE_URL no está configurada.");
+  if (!getDatabaseUrl()) {
+    console.error("DATABASE_URL (o SUPABASE_POSTGRES_URL) no está configurada.");
     process.exit(1);
   }
   const db = getDb();
