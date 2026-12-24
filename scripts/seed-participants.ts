@@ -4,15 +4,13 @@
  * Requiere DATABASE_URL.
  */
 import { readFileSync } from "node:fs";
+import { getDatabaseUrl } from "../src/db/url";
 import { importParticipantProfilesFromExcel } from "../src/modules/participants/directory";
 
 async function main() {
-  if (!process.env.DATABASE_URL && !process.env.DATABASE_URL_UNPOOLED) {
-    console.error("DATABASE_URL (o DATABASE_URL_UNPOOLED) no está configurada.");
+  if (!getDatabaseUrl()) {
+    console.error("DATABASE_URL (o SUPABASE_POSTGRES_URL) no está configurada.");
     process.exit(1);
-  }
-  if (!process.env.DATABASE_URL && process.env.DATABASE_URL_UNPOOLED) {
-    process.env.DATABASE_URL = process.env.DATABASE_URL_UNPOOLED;
   }
 
   const filePath = process.argv[2];

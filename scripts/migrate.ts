@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
+import { getDirectDatabaseUrl } from "../src/db/url";
 
 type Journal = {
   entries: Array<{ tag: string; when: number }>;
@@ -67,9 +68,11 @@ async function baselineExistingMigrations(client: postgres.Sql) {
 }
 
 async function main() {
-  const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+  const url = getDirectDatabaseUrl();
   if (!url) {
-    console.error("DATABASE_URL (o DATABASE_URL_UNPOOLED) no está configurada.");
+    console.error(
+      "DATABASE_URL (o DATABASE_URL_UNPOOLED / SUPABASE_POSTGRES_URL_NON_POOLING / SUPABASE_POSTGRES_URL) no está configurada.",
+    );
     process.exit(1);
   }
 
