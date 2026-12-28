@@ -80,7 +80,7 @@ El stack vigente está en `docs/architecture/overview.md` y en los ADR. Las hist
 
 ## Seguridad
 
-- Autenticación con sesión en base de datos. Contraseñas con Argon2id. TOTP opcional.
+- Autenticación con sesión en base de datos. Contraseñas con bcrypt, para que el mismo hash sirva en Vercel y en Cloudflare. TOTP opcional.
 - Webhooks de pago verifican firma o secreto antes de confirmar una inscripción.
 - Totales de cobro se calculan en el servidor.
 - Datos personales se usan solo para operar el evento.
@@ -125,4 +125,4 @@ Esta constitución prevalece sobre una spec en conflicto. Cambiar un principio e
 
 El flujo de cada feature es: constitución si hace falta, especificar, revisar el checklist, aclarar, planificar, desglosar tareas, analizar consistencia, implementar y validar. No se escribe código de producto para una feature sin spec aceptada.
 
-**Version**: 1.1.0 | **Ratified**: 2026-09-28 | **Last Amended**: 2026-12-23
+**Version**: 1.2.0 | **Ratified**: 2026-09-28 | **Last Amended**: 2026-12-28

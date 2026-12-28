@@ -14,7 +14,7 @@
 
 ## Decision: Auth.js con sesión en base de datos
 
-**Rationale**: Contraseña y cierre de sesión encajan en proveedores de Auth.js. La sesión en base permite invalidarla al cerrar sesión o al quitar la membresía. La contraseña se guarda con Argon2id. El acceso por enlace de correo se retiró: las pantallas ofrecen Sign in y Sign up.
+**Rationale**: Contraseña y cierre de sesión encajan en proveedores de Auth.js. La sesión en base permite invalidarla al cerrar sesión o al quitar la membresía. Las contraseñas se guardan con bcrypt para que Vercel y Cloudflare puedan verificar el mismo hash. Un hash Argon2id restante se verifica y se reescribe a bcrypt en el siguiente acceso correcto. El acceso por enlace de correo se retiró: las pantallas ofrecen Sign in y Sign up.
 
 **Alternatives considered**: Sesión solo en cookie cifrada (no se revoca al eliminar al miembro hasta que expire), inicio de sesión social (fuera de esta spec).
 

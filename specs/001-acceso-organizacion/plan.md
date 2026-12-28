@@ -16,7 +16,7 @@ Acordados el 2026-09-29 para desplegar en Vercel. Las specs de historias no los 
 | --- | --- |
 | Aplicación | Next.js 15 (App Router), TypeScript 5, Node.js 22, un solo proyecto en Vercel |
 | Base de datos | PostgreSQL en Neon. Esquema y migraciones con Drizzle. Una sola base para todas las organizaciones |
-| Acceso | Auth.js, sesión en esa base, contraseñas con Argon2id. TOTP opcional (`otpauth`), secreto cifrado con `AUTH_SECRET`, ticket `login_2fa` de 5 minutos |
+| Acceso | Auth.js, sesión en esa base, contraseñas con bcrypt. Un hash Argon2id restante se acepta y, tras un acceso correcto, se reescribe a bcrypt. TOTP opcional (`otpauth`), secreto cifrado con `AUTH_SECRET`, ticket `login_2fa` de 5 minutos |
 | Correo | Resend, en español de México |
 | Validación | Zod |
 | Fotos y comprobantes | Cloudflare R2. En Neon solo queda el registro (clave, tamaño, folio). El archivo no se guarda en PostgreSQL |
@@ -29,7 +29,7 @@ Acordados el 2026-09-29 para desplegar en Vercel. Las specs de historias no los 
 
 **Language/Version**: TypeScript 5, Next.js 15 (App Router), Node.js 22
 
-**Primary Dependencies**: Auth.js (sesión en base de datos), Drizzle ORM, Argon2id, otpauth (TOTP opcional), Resend para correos transaccionales, Zod
+**Primary Dependencies**: Auth.js (sesión en base de datos), Drizzle ORM, bcrypt, otpauth (TOTP opcional), Resend para correos transaccionales, Zod
 
 **Storage**: PostgreSQL en Neon. Sesiones y tokens de un solo uso en esa misma base. Los archivos van a Cloudflare R2.
 

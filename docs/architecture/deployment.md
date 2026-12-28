@@ -22,7 +22,7 @@ La arquitectura debe permitir elegir **Vercel** o **Cloudflare Workers** sin ree
 
 - Runtime Node.js del proyecto Next.js.
 - Variables en el panel del proyecto.
-- Adecuado para Auth.js, `postgres`, Argon2 nativo y el SDK de AWS usado con R2.
+- Adecuado para Auth.js, `postgres`, bcrypt y el SDK de AWS usado con R2.
 
 ## Cloudflare Workers
 
@@ -34,7 +34,7 @@ Límites a respetar si se adopta Workers:
 - El plan Free de Workers tiene CPU muy baja; el trabajo pesado debe medirse.
 - Secretos de runtime (`AUTH_SECRET`, `DATABASE_URL`, claves de pago) van en el Worker, no solo en el build.
 - R2 en Workers puede usar binding nativo; hoy el código usa el SDK S3 con claves de entorno. Un ADR debe decidir si se mantiene el SDK para portabilidad.
-- `@node-rs/argon2` y `postgres` hay que validarlos en el runtime concreto antes de declarar el destino como soportado.
+- Las contraseñas usan bcrypt (`bcryptjs`) porque Argon2id supera el tiempo de CPU de Workers. `postgres` hay que validarlo en el runtime concreto antes de declarar el destino como soportado.
 
 ## Independencia del negocio
 
