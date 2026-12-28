@@ -39,7 +39,7 @@ export default async function EventsPage({
   });
 
   const canEdit = canManageOrgContent(session.role);
-  const title = session.role === "organizer" ? "Eventos Organizador" : "Eventos Admin";
+  const title = "Eventos";
 
   async function create(formData: FormData) {
     "use server";
@@ -153,7 +153,7 @@ export default async function EventsPage({
         {rows.length === 0 ? (
           <EmptyTable
             columns={["Evento", "Fecha", "Estado", "Inscripciones", "Acciones"]}
-            message="Todavía no hay eventos. El primero muestra lugar, fecha, estado e inscripciones, y desde ahí se edita, se ven participantes, la página, las estadísticas, los resultados y el cronometraje."
+            message="Todavía no hay eventos. El primero muestra lugar, fecha, estado e inscripciones."
           />
         ) : (
           <div className="table-wrap">
@@ -182,9 +182,6 @@ export default async function EventsPage({
                         <Link href={`/admin/events/${row.id}`}>Editar</Link>
                         <Link href={`/admin/events/${row.id}/participantes`}>Participantes</Link>
                         <Link href={`/eventos/${row.id}`}>Página</Link>
-                        <span className="hint">Estadísticas</span>
-                        <span className="hint">Resultados</span>
-                        <span className="hint">Cronometrar</span>
                       </div>
                     </td>
                   </tr>

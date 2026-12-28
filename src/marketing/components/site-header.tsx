@@ -32,7 +32,7 @@ export function SiteHeader() {
   const { t } = usePreferences();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[color:var(--bg-deep)]/90 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[color:var(--bg-deep)] text-white">
       <div className="container flex items-center justify-between gap-4 py-3">
         <Link
           href="/"

@@ -29,6 +29,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
+    <>
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido
+      </a>
     <AppShell
       organizationName={session.organizationName}
       userName={session.user.name ?? session.user.email ?? ""}
@@ -44,5 +48,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     >
       {children}
     </AppShell>
+    </>
   );
 }

@@ -31,14 +31,14 @@ export default async function AdminHomePage() {
   const actions =
     role === "organizer"
       ? [
-          { href: "/admin/organizer/events", label: "Eventos Organizador" },
-          { href: "/admin/organizer/coupons", label: "Cupones Organizador" },
+          { href: "/admin/events", label: "Eventos" },
+          { href: "/admin/coupons", label: "Cupones" },
         ]
       : [
           { href: "/admin/events", label: "Crear evento" },
           { href: "/admin/settings", label: "Configuración" },
           { href: "/admin/administracion", label: "Administración" },
-          { href: "/admin/coupons", label: "Cupones Admin" },
+          { href: "/admin/coupons", label: "Cupones" },
         ];
   const recentEvents = session?.organizationId
     ? (await listOrganizationEvents(session.organizationId)).slice(0, 5)
@@ -54,7 +54,7 @@ export default async function AdminHomePage() {
         <section className="card">
           <div className="card-head">
             <h2>Eventos recientes</h2>
-            <Link href={role === "organizer" ? "/admin/organizer/events" : "/admin/events"}>Ver todos</Link>
+            <Link href="/admin/events">Ver todos</Link>
           </div>
           {recentEvents.length === 0 ? (
             <p className="empty">No hay eventos recientes. El primero lleva nombre, fecha, lugar y al menos una competencia.</p>

@@ -19,7 +19,7 @@ export default async function AnalyticsPage({
   const analytics = await getOrganizationAnalytics(session.organizationId, status);
   const maxEventCount = Math.max(1, ...analytics.byEvent.map((item) => item.count));
   const maxSponsorCount = Math.max(1, ...analytics.bySponsor.map((item) => item.count));
-  const title = session.role === "organizer" ? "Analítica Organizador" : "Analítica";
+  const title = "Analítica";
 
   return (
     <div className="stack">

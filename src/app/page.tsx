@@ -4,8 +4,9 @@ import { MarketingChrome } from "@/marketing/marketing-chrome";
 import { MarketingHomePage } from "@/marketing/home-page";
 import { listPublishedNews } from "@/modules/site/news";
 import { getSiteSettings } from "@/modules/site/settings";
+import { listPublishedEvents, splitPublishedEvents } from "@/modules/events/public-list";
 import { PublicHomePage } from "./(public)/home-page";
-import { PublicFooter } from "./(public)/footer";
+import { PublicChrome } from "./(public)/chrome";
 
 export const revalidate = 60;
 
@@ -17,40 +18,39 @@ export default async function HomePage() {
         const settings = await getSiteSettings(organization.id);
         if (!settings.active) {
           return (
-            <div className="public-shell">
-              <main className="auth-shell">
-                <div className="stack auth-card">
-                  <h1>{organization.name}</h1>
-                  <p className="lede">El sitio público está apagado por ahora.</p>
-                  <a className="button" href="/login">
-                    Ir al acceso
-                  </a>
-                </div>
-              </main>
-              <PublicFooter />
-            </div>
+            <PublicChrome organizationName={organization.name}>
+              <div className="stack auth-card">
+                <h1>{organization.name}</h1>
+                <p className="lede">El sitio público está apagado por ahora.</p>
+                <a className="button" href="/login">
+                  Ir al acceso
+                </a>
+              </div>
+            </PublicChrome>
           );
         }
 
-        const news = await listPublishedNews(organization.id);
+        const [news, events] = await Promise.all([
+          listPublishedNews(organization.id),
+          listPublishedEvents(organization.id),
+        ]);
+        const { upcoming } = splitPublishedEvents(events);
         return (
-          <div className="public-shell">
-            <main className="auth-shell">
-              <PublicHomePage
-                organizationName={organization.name}
-                settings={settings}
-                news={news.map((post) => ({
-                  id: post.id,
-                  title: post.title,
-                  slug: post.slug,
-                  excerpt: post.excerpt,
-                  imageDataUrl: post.imageDataUrl,
-                  publishedAt: post.publishedAt,
-                }))}
-              />
-            </main>
-            <PublicFooter />
-          </div>
+          <PublicChrome organizationName={organization.name}>
+            <PublicHomePage
+              organizationName={organization.name}
+              settings={settings}
+              upcoming={upcoming}
+              news={news.map((post) => ({
+                id: post.id,
+                title: post.title,
+                slug: post.slug,
+                excerpt: post.excerpt,
+                imageDataUrl: post.imageDataUrl,
+                publishedAt: post.publishedAt,
+              }))}
+            />
+          </PublicChrome>
         );
       }
     } catch {

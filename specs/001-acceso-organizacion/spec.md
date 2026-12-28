@@ -27,20 +27,19 @@ El propietario abre el acceso del panel, escribe su correo y su contraseña, y l
 
 ---
 
-### User Story 2 - Entrar con enlace de correo (Priority: P1)
+### User Story 2 - Elegir Sign in o Sign up (Priority: P1)
 
-La persona indica su correo y pide un enlace de acceso. Al abrirlo desde el mismo correo, entra sin escribir contraseña. El enlace caduca y no puede reutilizarse.
+En las pantallas de acceso, la persona elige Sign in o Sign up. Sign in abre el formulario de correo y contraseña. Sign up abre el alta de organización. El acceso por enlace de correo no forma parte de este flujo.
 
-**Why this priority**: El sitio de referencia ofrece este camino junto al de contraseña, y evita bloquear a quien no recuerda la clave.
+**Why this priority**: El acceso diario y el alta de un organizador nuevo deben verse como dos caminos claros.
 
-**Independent Test**: Solicitar el enlace, abrirlo una vez con éxito y comprobar que un segundo uso del mismo enlace falla.
+**Independent Test**: Abrir `/login`, comprobar Sign in y Sign up, pasar a `/signup` y volver a Sign in.
 
 **Acceptance Scenarios**:
 
-1. **Given** un correo de una cuenta existente, **When** pide el enlace, **Then** recibe un mensaje con un enlace de un solo uso y ve una confirmación de que fue enviado.
-2. **Given** un enlace vigente, **When** lo abre, **Then** inicia sesión en su organización.
-3. **Given** un enlace vencido o ya usado, **When** lo abre, **Then** ve que el enlace no es válido y puede pedir otro.
-4. **Given** un correo sin cuenta, **When** pide el enlace, **Then** la pantalla no revela si ese correo existe.
+1. **Given** la pantalla de acceso, **When** la persona la abre, **Then** ve Sign in y Sign up, y no ve un acceso por enlace de correo.
+2. **Given** Sign in, **When** elige Sign up, **Then** llega al alta de organización.
+3. **Given** Sign up, **When** elige Sign in, **Then** llega al formulario de correo y contraseña.
 
 ---
 
@@ -48,7 +47,7 @@ La persona indica su correo y pide un enlace de acceso. Al abrirlo desde el mism
 
 Quien olvidó su contraseña pide un correo de restablecimiento, elige una contraseña nueva y entra con ella.
 
-**Why this priority**: Es el desbloqueo mínimo cuando el enlace mágico no basta o la persona prefiere contraseña.
+**Why this priority**: Es el desbloqueo mínimo cuando la persona no recuerda la contraseña.
 
 **Independent Test**: Completar el restablecimiento y entrar solo con la contraseña nueva.
 
@@ -131,9 +130,9 @@ Dentro del panel, la persona actualiza su nombre y, por separado, su contraseña
 
 ### User Story 8 - Verificación en dos pasos opcional (Priority: P3)
 
-Desde el perfil, la persona puede activar TOTP (app de autenticación). Tras confirmar con un código, recibe códigos de respaldo de un solo uso. Si está activa, entrar con contraseña exige un segundo paso; el enlace mágico por correo no lo exige. Puede desactivarla con contraseña y un código válido.
+Desde el perfil, la persona puede activar TOTP (app de autenticación). Tras confirmar con un código, recibe códigos de respaldo de un solo uso. Si está activa, entrar con contraseña exige un segundo paso. Puede desactivarla con contraseña y un código válido.
 
-**Why this priority**: Refuerza cuentas con acceso sensible sin bloquear el camino del enlace mágico.
+**Why this priority**: Refuerza cuentas con acceso sensible.
 
 **Independent Test**: Activar 2FA, cerrar sesión, entrar con contraseña y completar el código; desactivar desde el perfil.
 
@@ -141,8 +140,7 @@ Desde el perfil, la persona puede activar TOTP (app de autenticación). Tras con
 
 1. **Given** una cuenta sin 2FA, **When** inicia la configuración y confirma con un código TOTP válido, **Then** la cuenta queda protegida y se muestran códigos de respaldo una sola vez.
 2. **Given** 2FA activa, **When** entra con contraseña correcta, **Then** debe introducir un código TOTP o de respaldo antes de abrir el panel.
-3. **Given** 2FA activa, **When** entra con enlace mágico vigente, **Then** entra sin segundo paso.
-4. **Given** 2FA activa, **When** desactiva desde el perfil con contraseña y código correctos, **Then** el siguiente acceso con contraseña no pide segundo paso.
+3. **Given** 2FA activa, **When** desactiva desde el perfil con contraseña y código correctos, **Then** el siguiente acceso con contraseña no pide segundo paso.
 
 ---
 
@@ -151,7 +149,7 @@ Desde el perfil, la persona puede activar TOTP (app de autenticación). Tras con
 - Varios intentos fallidos de contraseña no revelan si el correo está registrado.
 - Una sesión abierta en el panel deja de servir cuando la persona cierra sesión o cuando su membresía es eliminada.
 - Si la propietaria es la única miembro, no puede eliminarse a sí misma ni dejar la organización sin propietaria.
-- Un enlace de acceso o de invitación abierto después de eliminada la cuenta o la invitación no otorga sesión.
+- Un enlace de restablecimiento o de invitación abierto después de eliminada la cuenta o la invitación no otorga sesión.
 - Staff asignado a "todos los eventos futuros" recibe los eventos creados después de la asignación, sin un paso manual por evento.
 
 ## Requirements *(mandatory)*
@@ -161,7 +159,7 @@ Desde el perfil, la persona puede activar TOTP (app de autenticación). Tras con
 - **FR-001**: El sistema MUST permitir entrar con correo y contraseña, y MUST mostrar u ocultar la contraseña a petición de la persona.
 - **FR-002**: El sistema MUST rechazar credenciales inválidas con un mensaje único que no distinga correo inexistente de contraseña incorrecta.
 - **FR-003**: El sistema MUST impedir el uso del panel sin sesión y MUST devolver a la persona a la pantalla solicitada después de entrar.
-- **FR-004**: El sistema MUST enviar un enlace de acceso de un solo uso al correo indicado, sin revelar si ese correo tiene cuenta.
+- **FR-004**: El sistema MUST ofrecer Sign in y Sign up como las dos opciones de acceso, y MUST NOT ofrecer entrada por enlace de correo.
 - **FR-005**: El sistema MUST permitir restablecer la contraseña mediante un enlace de un solo uso. La contraseña nueva MUST tener al menos 8 caracteres y MUST coincidir con su confirmación.
 - **FR-006**: El sistema MUST permitir crear una organización con nombre y subdominio único, y MUST asignar a quien la crea el rol de propietaria.
 - **FR-007**: El sistema MUST aislar los datos de cada organización: eventos, equipo, participantes, pagos y sitio público.
@@ -173,12 +171,12 @@ Desde el perfil, la persona puede activar TOTP (app de autenticación). Tras con
 - **FR-013**: El sistema MUST impedir guardar un usuario staff cuando la función de roles avanzados no está habilitada para la organización.
 - **FR-014**: Desde el perfil, la persona MUST poder actualizar su nombre y, en un formulario aparte, su contraseña. El correo MUST mostrarse y MUST NOT poder cambiarse ahí.
 - **FR-020**: La configuración de la organización MUST reunir, para la propietaria, los detalles, el equipo, la medición externa y la conexión de los medios de cobro. Los detalles MUST incluir nombre, descripción y logo, y MUST dejar en solo lectura el subdominio, el país y la moneda. El dominio propio y la medición externa MUST permanecer bloqueados mientras su función de pago no esté habilitada. La propietaria MUST poder reemplazar y eliminar el logo cuando el guardado de archivos esté disponible. El panel MUST avisar que un cambio público puede tardar hasta 5 minutos.
-- **FR-015**: El sistema MUST invalidar enlaces de acceso, restablecimiento e invitación ya usados, vencidos o revocados.
+- **FR-015**: El sistema MUST invalidar enlaces de restablecimiento e invitación ya usados, vencidos o revocados.
 - **FR-016**: Una organización MUST poder tener más de una propietaria. El equipo se administra dentro de la configuración de la organización, con nombre, correo, rol y estado.
 - **FR-017**: Después de crear la organización, el subdominio, el país y la moneda MUST NOT poder cambiarse.
 - **FR-018**: El dominio propio de la organización es una función de pago. Mientras no esté habilitada, el sitio sigue en el subdominio de la plataforma.
 - **FR-019**: El sistema MUST generar y mostrar a la propietaria la tabla de roles, permisos y accesos de esta spec. MUST aplicar esa tabla en el panel, el sitio, el portal y la consola interna. Una función de pago apagada MUST ocultar su acceso aunque el rol lo tendría.
-- **FR-021**: El sistema MUST permitir activar verificación en dos pasos TOTP opcional desde el perfil, con códigos de respaldo de un solo uso. MUST exigir segundo paso tras contraseña válida cuando esté activa. MUST NOT exigir segundo paso en el acceso por enlace mágico. MUST permitir desactivarla con contraseña actual y un código TOTP o de respaldo válido. El secreto TOTP MUST almacenarse cifrado; los códigos de respaldo MUST almacenarse solo como hash.
+- **FR-021**: El sistema MUST permitir activar verificación en dos pasos TOTP opcional desde el perfil, con códigos de respaldo de un solo uso. MUST exigir segundo paso tras contraseña válida cuando esté activa. MUST permitir desactivarla con contraseña actual y un código TOTP o de respaldo válido. El secreto TOTP MUST almacenarse cifrado; los códigos de respaldo MUST almacenarse solo como hash.
 
 ### Tabla de roles, permisos y accesos
 
@@ -229,9 +227,9 @@ La visita no tiene sesión. El participante solo ve inscripciones cuyo correo es
 
 - El mercado inicial es español de México. Los correos de acceso, restablecimiento e invitación se envían en ese idioma.
 - Una persona puede pertenecer a más de una organización; al entrar elige, o se le lleva a la última organización usada si solo tiene una membresía activa.
-- El enlace mágico y el de restablecimiento caducan a las 24 horas.
+- El enlace de restablecimiento caduca a las 24 horas.
 - "Roles avanzados" es una función comercial de la organización. En la ola 1 la propietaria opera sola; el staff con permisos por evento llega en la ola 2, cuando esa función esté habilitada.
-- No se exige inicio de sesión social. La verificación en dos pasos TOTP es opcional por cuenta; el enlace mágico no la combina con contraseña en el mismo flujo.
+- No se exige inicio de sesión social. La verificación en dos pasos TOTP es opcional por cuenta.
 - El nombre comercial del producto no forma parte de esta spec. Cada organización muestra su propio nombre en el acceso.
 - El menú del panel ofrece inicio, contactos, eventos, cupones, sitio, comunicaciones, analítica, facturación, configuración y perfil. Comunicaciones y analítica se marcan como función de pago cuando no están incluidas.
 - La tabla de roles, permisos y accesos es la referencia única. El portal del participante está en `006-portal-participante` y la consola interna en `008-facturacion-plataforma`; no definen otros accesos distintos.

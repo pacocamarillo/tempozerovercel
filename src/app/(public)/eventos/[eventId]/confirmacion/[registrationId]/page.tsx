@@ -19,9 +19,9 @@ export default async function RegistrationConfirmationPage({
   const participant = [data.firstName, data.lastName].filter(Boolean).join(" ");
 
   return (
-    <div className="stack auth-card">
-      <img className="brand-banner" src="/brand/tempozero.jpg" alt="Tempozero" />
+    <div className="stack register-page">
       <header>
+        <p className="event-kicker">{event.name}</p>
         <h1>{confirmed ? "Participación confirmada" : pending ? "Inscripción recibida" : "Estado de inscripción"}</h1>
         <p className="lede">
           {confirmed
@@ -63,6 +63,11 @@ export default async function RegistrationConfirmationPage({
           </li>
         </ul>
       </section>
+      {pending ? (
+        <Link className="button" href={`/eventos/${eventId}/pago?registrationId=${encodeURIComponent(registrationId)}`}>
+          Ir a pagar
+        </Link>
+      ) : null}
       <p>
         <Link href={`/eventos/${eventId}`}>Volver al evento</Link>
       </p>

@@ -2,6 +2,7 @@ import { AuthError } from "next-auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthBrand } from "@/app/auth-brand";
+import { AuthChoice } from "@/app/auth-choice";
 import { AuthNav } from "@/app/auth-nav";
 import { BuildStamp } from "@/app/build-stamp";
 import { PasswordField } from "@/app/password-field";
@@ -47,10 +48,10 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="auth-page">
-      <main className="auth-card">
+    <main className="auth-card">
         <AuthBrand />
-        <h1 id="login-heading">Entrar</h1>
+        <AuthChoice current="/login" />
+        <h1 id="login-heading" lang="en">Sign in</h1>
         <p className="lede">Inicia sesión con el correo y la contraseña de tu organización.</p>
         {params.error ? <p className="error">{INVALID_CREDENTIALS}</p> : null}
         {params.pending ? (
@@ -74,17 +75,16 @@ export default async function LoginPage({
           </label>
           <PasswordField name="password" label="Contraseña" autoComplete="current-password" />
           <div className="actions">
-            <button className="full" type="submit">
-              Entrar
+            <button className="full" type="submit" lang="en">
+              Sign in
             </button>
           </div>
         </form>
         <p>
           <Link href="/reset">¿Olvidaste tu contraseña?</Link>
         </p>
-        <AuthNav links={[{ href: "/signup", label: "Crear organización" }]} />
+        <AuthNav links={[]} />
         <BuildStamp />
-      </main>
-    </div>
+    </main>
   );
 }

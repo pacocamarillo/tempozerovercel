@@ -18,7 +18,7 @@ Correo, organización, rol, estado `pending` o `revoked`. Caduca a las 24 horas.
 
 ## AccessToken
 
-Propósito `magic`, `reset`, `invite` o `login_2fa`. Hash del secreto, no el secreto en claro. Un solo uso. `magic`, `reset` e `invite` caducan a las 24 horas; `login_2fa` caduca a los 5 minutos tras contraseña válida. Se invalida si la invitación o la membresía se elimina.
+Propósito `reset`, `invite` o `login_2fa`. Hash del secreto, no el secreto en claro. Un solo uso. `reset` e `invite` caducan a las 24 horas; `login_2fa` caduca a los 5 minutos tras contraseña válida. Se invalida si la invitación o la membresía se elimina. Filas antiguas con propósito `magic` pueden permanecer; el producto ya no emite ni consume ese propósito.
 
 ## BackupCode
 

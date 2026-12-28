@@ -9,7 +9,7 @@ test.describe("acceso", () => {
     await page.getByLabel("Nombre de la organización").fill("Organización prueba");
     await page.getByLabel("Tu nombre").fill("Ana Pérez");
     await page.getByLabel("Correo").fill(`${stamp}@example.com`);
-    await page.getByRole("button", { name: "Enviar solicitud" }).click();
+    await page.getByRole("button", { name: "Sign up" }).click();
     await expect(page.getByRole("heading", { name: "Solicitud recibida" })).toBeVisible();
   });
 
@@ -17,7 +17,7 @@ test.describe("acceso", () => {
     await page.goto("/login");
     await page.getByLabel("Correo").fill("nadie@example.com");
     await page.getByLabel("Contraseña").fill("incorrecta");
-    await page.getByRole("button", { name: "Entrar" }).click();
+    await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page.getByText("Correo o contraseña incorrectos")).toBeVisible();
     await expect(page.getByText("no existe")).toHaveCount(0);
   });
@@ -32,9 +32,15 @@ test.describe("acceso", () => {
     await expect(input).toHaveAttribute("type", "password");
   });
 
-  test("el segundo uso del enlace mágico no entra", async ({ page }) => {
-    await page.goto("/login/magic?error=invalid");
-    await expect(page.getByText("El enlace no es válido.")).toBeVisible();
+  test("el acceso ofrece Sign in y Sign up", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("link", { name: "Sign up" })).toBeVisible();
+    await expect(page.getByText("Entrar con enlace")).toHaveCount(0);
+    await page.getByRole("link", { name: "Sign up" }).click();
+    await expect(page.getByRole("heading", { name: "Sign up" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign up" })).toHaveAttribute("aria-current", "page");
   });
 
   test("restablecer exige 8 caracteres", async ({ page }) => {

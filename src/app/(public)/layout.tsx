@@ -1,10 +1,7 @@
-import { PublicFooter } from "./footer";
+import { organizationFromRequestHost } from "@/lib/tenant";
+import { PublicChrome } from "./chrome";
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="public-shell">
-      <main className="auth-shell">{children}</main>
-      <PublicFooter />
-    </div>
-  );
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const organization = await organizationFromRequestHost();
+  return <PublicChrome organizationName={organization?.name ?? "TempoZero"}>{children}</PublicChrome>;
 }

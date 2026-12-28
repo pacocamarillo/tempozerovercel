@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "4mb",
     },
   },
+  async redirects() {
+    return [
+      { source: "/login/magic", destination: "/login", permanent: false },
+      { source: "/auth/magic/:token", destination: "/login", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

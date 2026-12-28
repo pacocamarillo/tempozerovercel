@@ -14,13 +14,13 @@
 
 ## Decision: Auth.js con sesión en base de datos
 
-**Rationale**: Contraseña, enlace mágico y cierre de sesión encajan en proveedores de Auth.js. La sesión en base permite invalidarla al cerrar sesión o al quitar la membresía. La contraseña se guarda con Argon2id.
+**Rationale**: Contraseña y cierre de sesión encajan en proveedores de Auth.js. La sesión en base permite invalidarla al cerrar sesión o al quitar la membresía. La contraseña se guarda con Argon2id. El acceso por enlace de correo se retiró: las pantallas ofrecen Sign in y Sign up.
 
 **Alternatives considered**: Sesión solo en cookie cifrada (no se revoca al eliminar al miembro hasta que expire), inicio de sesión social (fuera de esta spec).
 
 ## Decision: Tokens de un solo uso en tabla propia
 
-**Rationale**: Enlace mágico, restablecimiento e invitación comparten caducidad de 24 horas, un solo uso y revocación. Un registro con propósito (`magic`, `reset`, `invite`) cubre los tres.
+**Rationale**: Restablecimiento e invitación comparten caducidad de 24 horas, un solo uso y revocación. Un registro con propósito (`reset`, `invite`) cubre esos envíos. El propósito `magic` puede existir en filas antiguas y ya no se emite.
 
 **Alternatives considered**: JWT sin estado (no se puede revocar ni marcar como usado).
 

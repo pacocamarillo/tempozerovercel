@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { AuthBrand } from "@/app/auth-brand";
+import { AuthChoice } from "@/app/auth-choice";
 import { AuthNav } from "@/app/auth-nav";
 import { createOrganization } from "@/modules/access/create-organization";
 
@@ -25,25 +26,24 @@ export default async function SignupPage({
 
   if (params.pending) {
     return (
-      <div className="auth-page">
-        <main className="auth-card stack">
-          <AuthBrand />
-          <h1>Solicitud recibida</h1>
-          <p className="lede">
-            Registramos tu organización. Un administrador debe aprobarla antes de que puedas entrar al panel. Te
-            avisaremos por correo con tus credenciales de acceso cuando esté listo.
-          </p>
-          <AuthNav links={[{ href: "/login", label: "Ir a iniciar sesión" }]} />
-        </main>
-      </div>
+      <main className="auth-card stack">
+        <AuthBrand />
+        <AuthChoice current="/signup" />
+        <h1>Solicitud recibida</h1>
+        <p className="lede">
+          Registramos tu organización. Un administrador debe aprobarla antes de que puedas entrar al panel. Te
+          avisaremos por correo con tus credenciales de acceso cuando esté listo.
+        </p>
+        <AuthNav links={[]} />
+      </main>
     );
   }
 
   return (
-    <div className="auth-page">
-      <main className="auth-card">
+    <main className="auth-card">
         <AuthBrand />
-        <h1 id="signup-heading">Crear organización</h1>
+        <AuthChoice current="/signup" />
+        <h1 id="signup-heading" lang="en">Sign up</h1>
         <p className="lede">
           Envía tu solicitud. Tras la aprobación del administrador recibirás el acceso y una contraseña segura por
           correo.
@@ -62,12 +62,11 @@ export default async function SignupPage({
             Correo
             <input id="signup-email" name="email" type="email" required autoComplete="email" />
           </label>
-          <button className="full" type="submit">
-            Enviar solicitud
+          <button className="full" type="submit" lang="en">
+            Sign up
           </button>
         </form>
-        <AuthNav links={[{ href: "/login", label: "Ya tengo acceso" }]} />
-      </main>
-    </div>
+        <AuthNav links={[]} />
+    </main>
   );
 }

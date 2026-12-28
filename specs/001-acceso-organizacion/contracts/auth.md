@@ -1,17 +1,15 @@
 # Contract: Acceso
 
-Rutas de la aplicación. Las respuestas de error de credenciales usan un solo mensaje: “Correo o contraseña incorrectos.” Pedir un enlace o un restablecimiento responde lo mismo exista o no la cuenta.
+Rutas de la aplicación. Las respuestas de error de credenciales usan un solo mensaje: “Correo o contraseña incorrectos.” Pedir un restablecimiento responde lo mismo exista o no la cuenta.
 
 ## Pantallas
 
 | Ruta | Quién | Resultado |
 | --- | --- | --- |
-| `/login` | Sin sesión | Correo, contraseña con mostrar/ocultar, enlace mágico, olvidé contraseña |
-| `/login/magic` | Sin sesión | Pide correo y confirma el envío sin revelar si existe |
-| `/auth/magic/[token]` | Sin sesión | Inicia sesión o informa que el enlace no sirve |
+| `/login` | Sin sesión | Sign in: correo, contraseña con mostrar/ocultar, olvidé contraseña. Elección Sign in / Sign up |
+| `/signup` | Sin sesión | Sign up: alta de organización. Elección Sign in / Sign up |
 | `/reset` | Sin sesión | Pide correo |
 | `/reset/[token]` | Sin sesión | Nueva contraseña, mínimo 8, debe coincidir |
-| `/signup` | Sin sesión | Nombre de organización, subdominio, nombre, correo, contraseña |
 | `/invite/[token]` | Invitada | Crea contraseña y entra con el rol |
 | `/admin` | Con sesión | Panel de la membresía activa. Sin sesión redirige a `/login?next=` |
 | `/admin/settings/team` | Propietaria | Lista nombre, correo, rol y estado |
