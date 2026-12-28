@@ -41,7 +41,7 @@
 
 **Independent Test**: Credenciales válidas muestran la organización. Credenciales inválidas dejan un solo mensaje. Cerrar sesión vuelve a pedir acceso.
 
-- [x] T010 [US1] Verificar contraseña con Argon2id en `src/modules/access/login.ts` y devolver siempre “Correo o contraseña incorrectos” si falla
+- [x] T010 [US1] Verificar contraseña con bcrypt en `src/modules/access/login.ts` y devolver siempre “Correo o contraseña incorrectos” si falla
 - [x] T011 [US1] Construir `src/app/(auth)/login/page.tsx` con mostrar/ocultar contraseña, sin indicar cuál campo falló
 - [x] T012 [US1] Tras entrar, redirigir a `next` o a `src/app/(admin)/admin/page.tsx`, que muestra el nombre de la organización activa
 

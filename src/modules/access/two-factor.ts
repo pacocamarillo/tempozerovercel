@@ -1,5 +1,5 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { verify } from "@node-rs/argon2";
+import { verifyPassword } from "@/modules/access/password-hash";
 import { getDb } from "@/db/client";
 import { backupCodes, users } from "@/db/schema/access";
 import { decryptTotpSecret, encryptTotpSecret } from "@/modules/access/totp-crypto";
@@ -100,7 +100,7 @@ export async function disableTotp(
   if (!user?.totpEnabledAt || !user.totpSecretEnc || !user.passwordHash) {
     return { ok: false, message: "La verificación en dos pasos no está activa." };
   }
-  const matches = await verify(user.passwordHash, currentPassword).catch(() => false);
+  const matches = await verifyPassword(user.passwordHash, currentPassword);
   if (!matches) return { ok: false, message: "La contraseña actual no es correcta." };
   const valid = await verifySecondFactorForUser(userId, code);
   if (!valid) return { ok: false, message: INVALID_2FA_CODE };

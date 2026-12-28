@@ -2,7 +2,7 @@
 
 ## User
 
-Correo único en la plataforma, en minúsculas. Nombre. Hash Argon2id de la contraseña, nulo hasta que la persona define una. TOTP opcional: secreto cifrado (`totp_secret_enc`) y `totp_enabled_at` cuando está confirmado. El nombre se edita en el perfil; el correo no.
+Correo único en la plataforma, en minúsculas. Nombre. Hash bcrypt de la contraseña, nulo hasta que la persona define una. Un hash Argon2id restante se acepta al verificar y, tras un acceso correcto, se reescribe a bcrypt. TOTP opcional: secreto cifrado (`totp_secret_enc`) y `totp_enabled_at` cuando está confirmado. El nombre se edita en el perfil; el correo no.
 
 ## Organization
 

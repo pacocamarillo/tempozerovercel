@@ -29,7 +29,7 @@ La lógica de negocio no debe importar APIs exclusivas de Vercel o de Cloudflare
 | --- | --- |
 | App | Next.js 15, React 19, TypeScript `strict` |
 | Datos | PostgreSQL, Drizzle ORM, migraciones en `drizzle/` |
-| Auth | Auth.js, sesión en base, Argon2id, TOTP opcional |
+| Auth | Auth.js, sesión en base, bcrypt, TOTP opcional. Un hash Argon2id restante se verifica y se reescribe a bcrypt |
 | Archivos | Cloudflare R2 vía API S3 (`src/lib/r2.ts`) |
 | Correo | Resend |
 | Pagos | Stripe y Mercado Pago, más transferencia y efectivo el día del evento |

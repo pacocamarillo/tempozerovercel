@@ -1,23 +1,23 @@
-import { hash, verify } from "@node-rs/argon2";
 import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { memberships, users } from "@/db/schema/access";
+import {
+  hashPassword,
+  passwordHashNeedsRehash,
+  verifyPassword,
+} from "@/modules/access/password-hash";
 import { INVALID_CREDENTIALS } from "@/modules/access/rules";
 import { normalizeEmail } from "@/modules/access/tokens";
 
-export { INVALID_CREDENTIALS };
+export { hashPassword, INVALID_CREDENTIALS };
 
 let dummyHash: string | null = null;
 
 async function placeholderHash(): Promise<string> {
   if (!dummyHash) {
-    dummyHash = await hash("placeholder-not-a-user");
+    dummyHash = await hashPassword("placeholder-not-a-user");
   }
   return dummyHash;
-}
-
-export async function hashPassword(password: string): Promise<string> {
-  return hash(password);
 }
 
 export async function verifyLogin(
@@ -31,9 +31,15 @@ export async function verifyLogin(
   const normalized = normalizeEmail(email);
   const [user] = await db.select().from(users).where(eq(users.email, normalized)).limit(1);
   const passwordHash = user?.passwordHash ?? (await placeholderHash());
-  const matches = await verify(passwordHash, password).catch(() => false);
+  const matches = await verifyPassword(passwordHash, password);
   if (!user || !user.passwordHash || !matches) {
     return { ok: false, message: INVALID_CREDENTIALS, code: "invalid" };
+  }
+  if (passwordHashNeedsRehash(user.passwordHash)) {
+    await db
+      .update(users)
+      .set({ passwordHash: await hashPassword(password) })
+      .where(eq(users.id, user.id));
   }
 
   const [activeMembership] = await db
