@@ -17,6 +17,10 @@
 
 | Ruta | Contenido |
 | --- | --- |
+| `docs/design/audit.md` | Auditoría UX/UI previa al rediseño |
+| `docs/design/direction.md` | Dirección visual |
+| `docs/design/system.md` | Tokens, tipografía y componentes |
+| `docs/design/report.md` | Informe del rediseño |
 | `docs/architecture/overview.md` | Monolito, capas y stack confirmado |
 | `docs/architecture/deployment.md` | Vercel, Cloudflare y límites de runtime |
 | `docs/domain/overview.md` | Producto, reglas y contextos |

@@ -45,7 +45,7 @@ export default async function CouponsPage({
   if (!session?.organizationId) redirect("/admin/elegir");
   const params = await searchParams;
   const canEdit = canManageOrgContent(session.role);
-  const title = session.role === "organizer" ? "Cupones Organizador" : "Cupones Admin";
+  const title = "Cupones";
   const [rows, events] = await Promise.all([
     listOrganizationCoupons(session.organizationId),
     listOrganizationEvents(session.organizationId),

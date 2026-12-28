@@ -3,7 +3,6 @@ import Credentials from "next-auth/providers/credentials";
 import { authConfig } from "@/lib/auth.config";
 import { consumeLogin2faToken } from "@/modules/access/login-2fa";
 import { verifyLogin } from "@/modules/access/login";
-import { consumeMagicToken } from "@/modules/access/magic-link";
 import { verifySecondFactorForUser } from "@/modules/access/two-factor";
 import { deleteSession, openSession, readSession } from "@/modules/access/session-store";
 
@@ -14,17 +13,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: {
         email: {},
         password: {},
-        magicToken: {},
         login2faToken: {},
         totpCode: {},
       },
       authorize: async (credentials) => {
-        const magicToken = String(credentials?.magicToken ?? "");
-        if (magicToken) {
-          const magic = await consumeMagicToken(magicToken);
-          if (!magic.ok) return null;
-          return { id: magic.userId, email: magic.email, name: magic.name };
-        }
         const login2faToken = String(credentials?.login2faToken ?? "");
         if (login2faToken) {
           const step = await consumeLogin2faToken(login2faToken);

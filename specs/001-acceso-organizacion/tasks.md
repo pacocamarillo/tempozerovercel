@@ -27,7 +27,7 @@
 
 - [x] T005 Crear tablas `user`, `organization`, `membership` y `session` en `src/db/schema/access.ts` según `data-model.md`: correo único en minúsculas, subdominio único, país `MX` y moneda `MXN` inmutables, rol `owner` | `admin` | `staff`
 - [x] T006 [P] Resolver organización por host en `src/lib/tenant.ts`, rechazando datos de otra organización
-- [x] T007 [P] Enviar correos en español de México desde `src/lib/email.ts` (enlace mágico, restablecimiento, invitación)
+- [x] T007 [P] Enviar correos en español de México desde `src/lib/email.ts` (restablecimiento, invitación)
 - [x] T008 Configurar Auth.js con sesión en base en `src/lib/auth.ts` y `src/app/api/auth/[...nextauth]/route.ts`
 - [x] T009 Exigir sesión en `src/middleware.ts` para `/admin` y conservar la ruta pedida en `next`
 
@@ -47,15 +47,15 @@
 
 ---
 
-## Phase 4: User Story 2 - Entrar con enlace de correo (Priority: P1)
+## Phase 4: User Story 2 - Elegir Sign in o Sign up (Priority: P1)
 
-**Goal**: Enlace de un solo uso, 24 horas, sin revelar si el correo existe.
+**Goal**: Las pantallas de acceso ofrecen Sign in y Sign up. El enlace de correo queda retirado.
 
-**Independent Test**: El primer uso entra. El segundo muestra enlace inválido. Un correo sin cuenta ve la misma confirmación de envío.
+**Independent Test**: `/login` muestra Sign in y Sign up. Sign up abre el alta. No hay acceso por enlace.
 
 - [x] T013 [P] [US2] Crear `access_token` en `src/db/schema/access-token.ts` con propósito `magic` | `reset` | `invite`, hash del secreto, un uso y caducidad de 24 horas
-- [x] T014 [US2] Emitir y consumir el enlace en `src/modules/access/magic-link.ts` con la misma respuesta exista o no la cuenta
-- [x] T015 [US2] Añadir `src/app/(auth)/login/magic/page.tsx` y `src/app/auth/magic/[token]/route.ts`
+- [x] T014 [US2] Retirar la emisión y el consumo del enlace de correo
+- [x] T015 [US2] Sustituir `/login/magic` y `/auth/magic/[token]` por Sign in y Sign up
 
 ---
 

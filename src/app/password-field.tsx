@@ -22,7 +22,13 @@ export function PasswordField(props: {
           required
           minLength={props.minLength}
         />
-        <button type="button" className="ghost" onClick={() => setVisible((current) => !current)}>
+        <button
+          type="button"
+          className="ghost"
+          aria-pressed={visible}
+          aria-controls={id}
+          onClick={() => setVisible((current) => !current)}
+        >
           {visible ? "Ocultar" : "Mostrar"}
         </button>
       </div>

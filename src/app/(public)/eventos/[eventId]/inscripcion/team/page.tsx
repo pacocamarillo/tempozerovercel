@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { LegalIntroLinks } from "@/components/legal-links";
 import { registrationIsOpen } from "@/modules/events/crud";
-import { resolveEventBranding } from "@/modules/events/branding";
+import { brandingCssVars, resolveEventBranding } from "@/modules/events/branding";
 import { findSponsorById, SPONSOR_ANSWER_KEY } from "@/modules/events/branding-shared";
 import { getCachedCompetitions, getCachedPublicEvent } from "@/modules/events/public-cache";
 import { registerTeam } from "@/modules/events/teams";
@@ -62,7 +62,8 @@ export default async function TeamInscripcionPage({
   const selectedId = query.competitionId ?? comps[0]?.id ?? "";
   const selected = comps.find((c) => c.id === selectedId) ?? null;
   const slots = selected?.teamMinSize ?? 2;
-  const eventSponsors = resolveEventBranding(event.branding).sponsors;
+  const branding = resolveEventBranding(event.branding);
+  const eventSponsors = branding.sponsors;
   const activeSponsor = findSponsorById(eventSponsors, query.sponsor);
   const sponsorQuery = activeSponsor?.id ? `&sponsor=${encodeURIComponent(activeSponsor.id)}` : "";
 
@@ -99,12 +100,21 @@ export default async function TeamInscripcionPage({
   if (query.ok) {
     return (
       <div className="stack register-page">
+        <p className="event-kicker">Listo</p>
         <h1>Equipo inscrito</h1>
         <p className="lede">
           {query.status === "confirmed"
             ? "El equipo quedó confirmado."
             : "El equipo quedó pendiente de pago."}
         </p>
+        {query.status !== "confirmed" && query.registrationId ? (
+          <Link
+            className="button"
+            href={`/eventos/${eventId}/pago?registrationId=${encodeURIComponent(query.registrationId)}`}
+          >
+            Ir a pagar
+          </Link>
+        ) : null}
         {query.registrationIds || query.registrationId ? (
           <a
             className="button"
@@ -119,11 +129,15 @@ export default async function TeamInscripcionPage({
   }
 
   return (
-    <div className="stack register-page">
+    <div
+      className={`stack register-page event-theme-${branding.theme}`}
+      style={brandingCssVars(branding)}
+    >
       <header>
         <p className="hint">
           <Link href={`/eventos/${eventId}`}>{event.name}</Link>
         </p>
+        <p className="event-kicker">Equipo</p>
         <h1>Inscripción de equipo</h1>
         <p className="lede">
           {selected

@@ -19,7 +19,7 @@ npm run dev
 1. Abrir `/signup`, crear una organización con subdominio libre y entrar a `/admin` viendo ese nombre.
 2. Cerrar sesión, entrar con la contraseña equivocada y leer un único mensaje que no dice si el correo existe.
 3. Pedir restablecimiento, abrir el enlace del log o del correo, guardar una clave de 8 o más caracteres y entrar solo con esa clave. La anterior falla.
-4. Pedir el enlace mágico, abrirlo una vez y comprobar que el segundo uso muestra enlace inválido.
+4. En `/login` y `/signup`, comprobar que solo aparecen Sign in y Sign up, y que se puede pasar de uno a otro.
 5. Con dos organizaciones, entrar en cada una y comprobar que el equipo de la otra no aparece.
 6. Invitar un staff con la función de roles avanzados apagada y comprobar que no se guarda. Encender la función, asignar un evento en solo lectura y comprobar que no abre facturación ni otro evento.
 

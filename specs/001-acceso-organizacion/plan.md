@@ -6,7 +6,7 @@
 
 ## Summary
 
-Una persona entra con contraseña o enlace de correo, recupera su clave y crea una organización aislada de la que es propietaria. El equipo se invita después, con staff limitado por evento cuando la función comercial está activa. El producto es un monolito modular en Next.js sobre Vercel: un solo código para sitio público, panel, portal y consola interna, con PostgreSQL como fuente de datos y el identificador de organización en cada consulta.
+Una persona entra con contraseña, elige Sign in o Sign up, recupera su clave y crea una organización aislada de la que es propietaria. El equipo se invita después, con staff limitado por evento cuando la función comercial está activa. El producto es un monolito modular en Next.js sobre Vercel: un solo código para sitio público, panel, portal y consola interna, con PostgreSQL como fuente de datos y el identificador de organización en cada consulta.
 
 ## Acuerdos de stack
 

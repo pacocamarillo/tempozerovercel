@@ -9,10 +9,10 @@ export default async function NoticiasIndexPage() {
   const news = await listPublishedNews(organization.id);
 
   return (
-    <div className="stack register-page">
+    <div className="stack public-home">
       <header>
+        <p className="event-kicker">{organization.name}</p>
         <h1>Noticias</h1>
-        <p className="lede">{organization.name}</p>
       </header>
       {news.length === 0 ? (
         <p className="empty">Todavía no hay noticias publicadas.</p>

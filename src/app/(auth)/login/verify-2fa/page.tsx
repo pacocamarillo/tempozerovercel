@@ -35,8 +35,7 @@ export default async function Verify2faPage({
   }
 
   return (
-    <div className="auth-page">
-      <main className="auth-card">
+    <main className="auth-card">
         <AuthBrand />
         <h1>Verificación en dos pasos</h1>
         <p className="lede">Introduce el código de 6 dígitos de tu app de autenticación o un código de respaldo.</p>
@@ -44,9 +43,17 @@ export default async function Verify2faPage({
         <form action={verify}>
           <input type="hidden" name="token" value={token} />
           <input type="hidden" name="next" value={next} />
-          <label>
+          <label htmlFor="totp-code">
             Código
-            <input name="code" inputMode="numeric" autoComplete="one-time-code" required minLength={6} maxLength={16} />
+            <input
+              id="totp-code"
+              name="code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              required
+              minLength={6}
+              maxLength={16}
+            />
           </label>
           <div className="actions">
             <button className="full" type="submit">
@@ -57,7 +64,6 @@ export default async function Verify2faPage({
         <p>
           <Link href="/login">Volver al acceso</Link>
         </p>
-      </main>
-    </div>
+    </main>
   );
 }

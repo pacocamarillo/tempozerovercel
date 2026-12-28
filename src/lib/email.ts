@@ -1,9 +1,8 @@
 import { Resend } from "resend";
 
-type MailKind = "magic" | "reset" | "invite";
+type MailKind = "reset" | "invite";
 
 const subjects: Record<MailKind, string> = {
-  magic: "Tu enlace de acceso",
   reset: "Restablece tu contraseña",
   invite: "Invitación al equipo",
 };

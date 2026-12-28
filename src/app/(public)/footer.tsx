@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function PublicFooter() {
+export function PublicFooter({ organizationName }: { organizationName?: string }) {
   return (
     <footer className="site-footer">
       <nav aria-label="Legal">
@@ -8,7 +8,10 @@ export function PublicFooter() {
         <Link href="/terminos">Términos y condiciones</Link>
         <Link href="/cookies">Política de cookies</Link>
       </nav>
-      <p className="hint">Lambda Score · Plataforma de inscripción y cronometraje</p>
+      <p className="hint">
+        {organizationName ? `${organizationName} · ` : ""}
+        TempoZero · Inscripción y cronometraje
+      </p>
     </footer>
   );
 }

@@ -69,6 +69,7 @@ export function AppShell(props: {
         className="side"
         {...(!desktop ? { popover: "manual" as const, role: "dialog" } : {})}
         aria-label="Navegación"
+        aria-modal={!desktop ? true : undefined}
       >
         {!desktop ? (
           <button
@@ -92,7 +93,7 @@ export function AppShell(props: {
         <header className="topbar">
           <button
             type="button"
-            className="ghost"
+            className="ghost menu-toggle"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             aria-controls="admin-nav"
@@ -109,7 +110,7 @@ export function AppShell(props: {
             logout={props.logout}
           />
         </header>
-        <main>{props.children}</main>
+        <main id="contenido">{props.children}</main>
       </div>
     </div>
   );

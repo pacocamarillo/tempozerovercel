@@ -25,7 +25,7 @@ export default async function NoticiaPage({ params }: { params: Promise<{ slug: 
       </header>
       {post.imageDataUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.imageDataUrl} alt="" className="news-hero" />
+        <img src={post.imageDataUrl} alt={post.title} className="news-hero" />
       ) : null}
       <article className="card stack news-body" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
       <p className="hint">

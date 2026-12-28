@@ -32,7 +32,7 @@ export async function MarketingHomePage() {
 
   return (
     <>
-      <section className="relative min-h-[100svh] overflow-hidden bg-[color:var(--bg-deep)] text-white">
+      <section className="relative min-h-[78svh] overflow-hidden bg-[color:var(--bg-deep)] text-white">
         <Image
           src={homeCopy.heroImage}
           alt={homeCopy.heroImageAlt}
@@ -42,7 +42,7 @@ export async function MarketingHomePage() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
-        <div className="relative container flex min-h-[100svh] flex-col justify-end pb-16 pt-28 md:justify-center md:pb-24">
+        <div className="relative container flex min-h-[78svh] flex-col justify-end pb-16 pt-28 md:justify-center md:pb-24">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[color:var(--brand)]">
             {homeCopy.brand}
           </p>

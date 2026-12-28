@@ -6,13 +6,10 @@ import { descriptionHtmlForDisplay } from "@/modules/events/description-html";
 import { includedItemLabels } from "@/modules/events/included-items";
 import { getCachedCompetitions, getCachedPublicEvent } from "@/modules/events/public-cache";
 import { registrationIsOpen } from "@/modules/events/crud";
+import { formatEventDateParts } from "@/modules/events/public-list";
 import { EventSponsorsAndFooter } from "../event-branding-blocks";
 
 export const revalidate = 60;
-
-function formatEventDateTimeMx(value: Date) {
-  return value.toLocaleString("es-MX", { timeZone: "America/Mexico_City" });
-}
 
 export default async function PublicEventPage({ params }: { params: Promise<{ eventId: string }> }) {
   const { eventId } = await params;
@@ -22,6 +19,8 @@ export default async function PublicEventPage({ params }: { params: Promise<{ ev
   const open = registrationIsOpen(event);
   const bannerSrc = eventBannerPath(eventId, event.imageKey);
   const branding = resolveEventBranding(event.branding);
+  const date = formatEventDateParts(event.eventDate);
+  const deadline = event.registrationDeadline ? formatEventDateParts(event.registrationDeadline) : null;
 
   return (
     <div
@@ -42,6 +41,7 @@ export default async function PublicEventPage({ params }: { params: Promise<{ ev
       ) : null}
       <article className="stack event-public-body">
         <header>
+          <p className="event-kicker">{open ? "Inscripción abierta" : "Inscripción cerrada"}</p>
           <h1>{event.name}</h1>
           {event.description?.trim() ? (
             <div
@@ -52,46 +52,58 @@ export default async function PublicEventPage({ params }: { params: Promise<{ ev
             <p className="lede">Evento publicado.</p>
           )}
         </header>
-        <section className="card">
-          <p>
-            <strong>📅 Fecha:</strong> {formatEventDateTimeMx(event.eventDate)}
-          </p>
-          <p>
-            <strong>📍 ¿Dónde?:</strong> {event.venue}
-            {event.venueMapsUrl ? (
-              <>
-                {" · "}
-                <a href={event.venueMapsUrl} target="_blank" rel="noreferrer">
-                  Ver en Google Maps
-                </a>
-              </>
-            ) : null}
-          </p>
-          {event.registrationDeadline ? (
-            <p>
-              <strong>⏳ Cierre de inscripción:</strong>{" "}
-              {formatEventDateTimeMx(event.registrationDeadline)}
-            </p>
-          ) : null}
-          <p className="hint">
-            {open
-              ? "✅ La inscripción está abierta."
-              : "🔒 La ficha sigue visible, pero la inscripción está cerrada."}
-          </p>
-        </section>
 
-        <section className="card">
-          <h2>🏁 Competencias</h2>
+        <dl className="event-facts">
+          <div>
+            <dt>Fecha</dt>
+            <dd>
+              {date.weekday} {date.day} {date.month} {date.year} · {date.time}
+            </dd>
+          </div>
+          <div>
+            <dt>Lugar</dt>
+            <dd>
+              {event.venue}
+              {event.venueMapsUrl ? (
+                <>
+                  {" · "}
+                  <a href={event.venueMapsUrl} target="_blank" rel="noreferrer">
+                    Ver mapa
+                  </a>
+                </>
+              ) : null}
+            </dd>
+          </div>
+          {deadline ? (
+            <div>
+              <dt>Cierre</dt>
+              <dd>
+                {deadline.day} {deadline.month} {deadline.year} · {deadline.time}
+              </dd>
+            </div>
+          ) : null}
+          <div>
+            <dt>Estado</dt>
+            <dd>
+              {open
+                ? "Puedes inscribirte ahora."
+                : "La ficha sigue visible, pero ya no se aceptan registros."}
+            </dd>
+          </div>
+        </dl>
+
+        <section>
+          <h2>Competencias</h2>
           {comps.length === 0 ? (
             <p className="empty">Sin competencias publicadas.</p>
           ) : (
-            <ul className="feature-list">
+            <div className="competition-board">
               {comps.map((competition) => {
                 const includes = includedItemLabels(competition.includedItems);
                 return (
-                  <li key={competition.id}>
+                  <div className="competition-row" key={competition.id}>
                     <span>
-                      {competition.name}
+                      <strong>{competition.name}</strong>
                       <span className="detail">
                         ${(competition.priceCents / 100).toFixed(2)} MXN
                         {competition.full ? " · Sin cupo" : ""}
@@ -110,7 +122,7 @@ export default async function PublicEventPage({ params }: { params: Promise<{ ev
                     </span>
                     {open && !competition.full ? (
                       <Link
-                        className="button ghost"
+                        className="button"
                         href={
                           competition.mode === "team"
                             ? `/eventos/${eventId}/inscripcion/team?competitionId=${competition.id}`
@@ -122,21 +134,21 @@ export default async function PublicEventPage({ params }: { params: Promise<{ ev
                     ) : (
                       <span className="badge">{competition.full ? "Llena" : "Cerrada"}</span>
                     )}
-                  </li>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           )}
         </section>
 
         <EventSponsorsAndFooter branding={branding} />
 
         {open ? (
-          <p>
+          <div className="sticky-cta">
             <Link className="button event-primary-button" href={`/eventos/${eventId}/inscripcion`}>
-              ✍️ Ir a inscripción
+              Ir a inscripción
             </Link>
-          </p>
+          </div>
         ) : null}
       </article>
     </div>

@@ -756,8 +756,7 @@ export function RegistrationForm({
           <img
             src={photoPreview}
             alt="Vista previa de tu foto"
-            className="full"
-            style={{ maxWidth: 220, borderRadius: 12 }}
+            className="full photo-preview"
           />
         ) : null}
 
@@ -788,7 +787,11 @@ export function RegistrationForm({
             ))}
           </ul>
         ) : null}
-        {formError ? <p className="error full">{formError}</p> : null}
+        {formError ? (
+          <p className="error full" role="alert">
+            {formError}
+          </p>
+        ) : null}
         <div className="register-actions full">
           <button
             type="button"
@@ -849,7 +852,11 @@ export function RegistrationForm({
             Enviar inscripción
           </button>
         </div>
-        {formError ? <p className="error">{formError}</p> : null}
+        {formError ? (
+          <p className="error" role="alert">
+            {formError}
+          </p>
+        ) : null}
       </div>
       )}
     </form>

@@ -72,10 +72,7 @@ html[data-theme="dark"] .marketing-root {
   box-sizing: border-box;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(1200px 500px at 10% -10%, var(--glow), transparent 60%),
-    radial-gradient(900px 420px at 100% -10%, var(--glow-accent), transparent 60%),
-    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 40%, var(--bg-bottom) 100%);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body), sans-serif;
 }
@@ -112,14 +109,25 @@ html[data-theme="dark"] .marketing-root {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.85rem 1.35rem;
   font-weight: 700;
-  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 160ms ease, color 160ms ease;
 }
 
 .marketing-root .btn:hover {
-  transform: translateY(-1px);
+  transform: none;
+}
+
+.marketing-root a:focus-visible,
+.marketing-root button:focus-visible,
+.marketing-root input:focus-visible,
+.marketing-root select:focus-visible,
+.marketing-root textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .marketing-root .btn-primary {
@@ -132,10 +140,9 @@ html[data-theme="dark"] .marketing-root {
 }
 
 .marketing-root .btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   color: white;
-  background: rgba(7, 17, 28, 0.25);
-  backdrop-filter: blur(6px);
+  background: transparent;
 }
 
 .marketing-root .btn-ghost-dark {

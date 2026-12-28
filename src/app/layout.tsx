@@ -6,7 +6,7 @@ import { organizationFromRequestHost } from "@/lib/tenant";
 import { getSiteSettings, themeStyleVars } from "@/modules/site/settings";
 
 const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap";
+  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap";
 
 export async function generateMetadata(): Promise<Metadata> {
   const organization = await organizationFromRequestHost();

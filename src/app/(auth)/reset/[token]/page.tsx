@@ -1,5 +1,7 @@
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
+import { AuthBrand } from "@/app/auth-brand";
+import { AuthNav } from "@/app/auth-nav";
 import { PasswordField } from "@/app/password-field";
 import { signIn } from "@/lib/auth";
 import { resetPassword } from "@/modules/access/reset-password";
@@ -33,15 +35,23 @@ export default async function ResetPasswordPage({
   }
 
   return (
-    <main className="shell">
+    <main className="auth-card">
+      <AuthBrand />
       <h1>Nueva contraseña</h1>
-      {query.error ? <p className="error">{query.error}</p> : null}
-      <form action={save}>
+      {query.error ? (
+        <p className="error" role="alert">
+          {query.error}
+        </p>
+      ) : null}
+      <form action={save} className="stack">
         <input type="hidden" name="token" value={token} />
         <PasswordField name="password" label="Contraseña nueva" autoComplete="new-password" minLength={8} />
         <PasswordField name="confirmation" label="Confirmar contraseña" autoComplete="new-password" minLength={8} />
-        <button type="submit">Guardar</button>
+        <button className="full" type="submit">
+          Guardar
+        </button>
       </form>
+      <AuthNav links={[{ href: "/login", label: "Volver al acceso" }]} />
     </main>
   );
 }

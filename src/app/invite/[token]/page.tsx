@@ -1,5 +1,7 @@
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
+import { AuthBrand } from "@/app/auth-brand";
+import { AuthNav } from "@/app/auth-nav";
 import { PasswordField } from "@/app/password-field";
 import { signIn } from "@/lib/auth";
 import { acceptInvite, peekInvite } from "@/modules/access/invitations";
@@ -16,10 +18,16 @@ export default async function InvitePage({
   const invite = await peekInvite(token);
   if (!invite) {
     return (
-      <main className="shell">
-        <h1>Invitación</h1>
-        <p className="error">El enlace no es válido.</p>
-      </main>
+      <div className="auth-page">
+        <main className="auth-card">
+          <AuthBrand />
+          <h1>Invitación</h1>
+          <p className="error" role="alert">
+            El enlace no es válido.
+          </p>
+          <AuthNav links={[{ href: "/login", label: "Ir al acceso" }]} />
+        </main>
+      </div>
     );
   }
 
@@ -43,22 +51,31 @@ export default async function InvitePage({
   }
 
   return (
-    <main className="shell">
-      <h1>Únete al equipo</h1>
-      <p>
-        {invite.email} entra como {invite.role}.
-      </p>
-      {query.error ? <p className="error">{query.error}</p> : null}
-      <form action={accept}>
-        <input type="hidden" name="token" value={token} />
-        <label>
-          Nombre
-          <input name="name" required />
-        </label>
-        <PasswordField name="password" label="Contraseña" autoComplete="new-password" minLength={8} />
-        <PasswordField name="confirmation" label="Confirmar contraseña" autoComplete="new-password" minLength={8} />
-        <button type="submit">Aceptar</button>
-      </form>
-    </main>
+    <div className="auth-page">
+      <main className="auth-card">
+        <AuthBrand />
+        <h1>Únete al equipo</h1>
+        <p className="lede">
+          {invite.email} entra como {invite.role}.
+        </p>
+        {query.error ? (
+          <p className="error" role="alert">
+            {query.error}
+          </p>
+        ) : null}
+        <form action={accept} className="stack">
+          <input type="hidden" name="token" value={token} />
+          <label htmlFor="invite-name">
+            Nombre
+            <input id="invite-name" name="name" required autoComplete="name" />
+          </label>
+          <PasswordField name="password" label="Contraseña" autoComplete="new-password" minLength={8} />
+          <PasswordField name="confirmation" label="Confirmar contraseña" autoComplete="new-password" minLength={8} />
+          <button className="full" type="submit">
+            Aceptar
+          </button>
+        </form>
+      </main>
+    </div>
   );
 }
